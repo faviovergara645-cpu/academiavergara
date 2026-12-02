@@ -6,12 +6,14 @@ app.use("/css", express.static(__dirname + "/css"));
 app.use("/img", express.static(__dirname + "/img"));
 app.use("/galeria", express.static(__dirname + "/galeria"));
 
-let conexion = mysql.createConnection({
+let conexion = mysql.createPool({
     host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
     database: process.env.MYSQLDATABASE,
     user: process.env.MYSQLUSER,
-    password: process.env.MYSQLPASSWORD
+    password: process.env.MYSQLPASSWORD,
+    waitForConnections: true,
+    connectionLimit: 10
 });
 
 app.use(express.json());
@@ -59,6 +61,7 @@ app.post('/envio', function (req, res) {
     });
 });
 
-app.listen(3000, () => {
-    console.log("Servidor creado en localhost");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => {
+    console.log("Servidor corriendo en el puerto " + PORT);
 });
